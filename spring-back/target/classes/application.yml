@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/finance_app_2}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:kozentsev}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:0123456789012345678901234567890123456789012345678901234567890123}
+    access-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:30}
+    refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:14}
+  google:
+    oauth2:
+      client-id: ${GOOGLE_OAUTH2_CLIENT_ID:941339000470-jog961npeblds54thornhpb1s0vtsnsm.apps.googleusercontent.com}
+
+
